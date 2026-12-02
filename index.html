@@ -100,6 +100,7 @@ label.btn{display:block;text-align:center;background:var(--orange);color:var(--o
 <div id="app"></div>
 <div id="sheet"></div>
 <input type="file" id="fi" accept="image/*" hidden>
+<input type="file" id="impmd" accept="application/json,.json" hidden>
 <input type="file" id="fic" accept="image/*" capture="environment" hidden>
 <input type="file" id="fics" accept="image/*" capture="user" hidden>
 <input type="file" id="fi2" accept="image/*,video/*" hidden>
@@ -407,12 +408,12 @@ function render(){
   const y=scrollY;
   if(!S.cfg||!S.ready){$app.innerHTML='<div class="card" style="margin-top:40px"><h3>Carregando seus dias</h3><p class="sub"><span class="spin"></span>Um instante.</p></div>';return}
   const body=S.tab==='hoje'?viewHoje():S.tab==='jornada'?viewJornada():S.tab==='ideias'?viewIdeias():S.tab==='broll'?viewBroll():S.tab==='md'?viewMd():viewAjustes();
-  const tabs=[['hoje','☀️','Hoje'],['jornada','🏆','Desafio'],['broll','🎞️','B-roll'],['ideias','💡','Ideias'],['ajustes','⚙️','Ajustes']];
+  const tabs=[['hoje','☀️','Hoje'],['jornada','🏆','Desafio'],['broll','🎞️','B-roll'],['md','📝','Conteúdo'],['ideias','💡','Ideias'],['ajustes','⚙️','Ajustes']];
   $app.innerHTML=(S.slow?'<div class="card sub">Sem resposta do servidor ainda. O que você vê pode estar desatualizado.</div>':'')+body+
     '<nav class="tabs">'+tabs.map(t=>'<button data-a="tab" data-id="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</nav>';
   scrollTo(0,y);
 }
-const MD21=[];
+let MD21=[];
 const mdDone=()=>(S.cfg.md&&S.cfg.md.done)||{};
 function mdNext(){const dn=mdDone();let n=0;while(dn[n+1])n++;return n+1}
 function mdRead(n){
@@ -423,6 +424,7 @@ function mdRead(n){
   return h;
 }
 function viewMd(){
+  if(!MD21.length)return '<div class="brand">Desafio Marca Pessoal</div><h1>Conteúdo</h1><p class="sub">Desafio de 21 dias. Um passo por vez, na ordem.</p><div class="card"><h3>Importar a trilha</h3><p class="sub">Escolha o arquivo trilha-21md.json que está no seu iPhone. Você faz isso uma vez só, e a trilha fica guardada só neste aparelho.</p><label class="btn" for="impmd">Importar trilha</label></div>';
   const nx=mdNext(),done=Math.min(nx-1,21),x=MD21[nx-1],ent=((S.cfg.md&&S.cfg.md.ent)||{})[nx]||{};
   let h='<div class="brand">Desafio Marca Pessoal</div><h1>Conteúdo</h1><p class="sub">Desafio de 21 dias. Um passo por vez, na ordem.</p>';
   h+='<div class="card dk"><div class="top"><span class="chip or">'+done+' de 21</span><span style="font-size:13px">'+(done>=21?'Trilha completa':'Faltam '+(21-done))+'</span></div><div class="bar"><i style="width:'+Math.round(done/21*100)+'%"></i></div></div>';
@@ -739,6 +741,7 @@ function exportBackup(){
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
 }
 document.addEventListener('change',e=>{
+  if(e.target.id==='impmd'){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const a=JSON.parse(t);if(!Array.isArray(a)||!a.length||!a.every(x=>x&&x.n&&x.t&&Array.isArray(x.e)&&x.e.length))throw 0;a.sort((x,y)=>x.n-y.n);MD21=a;return IDB.put('kv','md21',a)}).then(()=>{render();toast('Trilha importada.')}).catch(()=>toast('Esse arquivo não parece a trilha.'));return}
   if(e.target.id==='imp'){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!j||!j.cfg||typeof j.days!=='object')throw 0;S.cfg=normCfg(j.cfg);S.days=j.days;lsSet();render();toast('Backup restaurado.')}).catch(()=>toast('Esse arquivo não parece um backup válido.'));return}
   if(e.target.id==='fic'||e.target.id==='fics'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f){if(f.lastModified>0&&Date.now()-f.lastModified>10*60*1000)toast('Essa foto não é de agora. Tire na hora.');else onPhoto(f)}return}
   if(e.target.id==='fi'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f)onPhoto(f)}
@@ -772,7 +775,7 @@ function fail(){S.slow=true;S.ready=true;render()}
     }
   }catch(e){}
   if(!DB){
-    await IDB.open();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    await IDB.open();{const m=await IDB.get('kv','md21');if(Array.isArray(m)&&m.length)MD21=m}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
     const l=(await IDB.get('kv','state'))||lsGet();if(l){S.cfg=normCfg(l.cfg);S.days=l.days||{}}
     S.mode='local';ready();return;
   }
