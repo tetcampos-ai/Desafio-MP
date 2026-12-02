@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Marca Pessoal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Desafio Marca Pessoal</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%}
+:root,[data-theme=vinho]{--cream:#F7F3EE;--beige:#ECE5DB;--sand:#D9CFC1;--caramel:#B08D57;--choc:#231A1C;--choc2:#6B5F60;--orange:#7A2638;--green:#55715A;--red:#A1362F;--card:#FDFBF8;--line:rgba(35,26,28,.12);--onacc:#fff;--onstat:#D9CFC1;--okbg:#EEF3E8;--okline:#cfe0c6;--badbg:#F6DDD5;--restbg:#E6EBF5;--inp:#fff;--tabbg:rgba(247,243,238,.92)}
+[data-theme=dourado]{--cream:#F4F1EA;--beige:#E8E2D4;--sand:#D3C9B0;--caramel:#B8924A;--choc:#141414;--choc2:#5E5A52;--orange:#8F6A2A;--card:#FBF9F4;--line:rgba(20,20,20,.12);--onstat:#D3C9B0;--tabbg:rgba(244,241,234,.92)}
+[data-theme=floresta]{--cream:#F3F4EF;--beige:#E4E8DE;--sand:#CBD3C2;--caramel:#9A8556;--choc:#16231D;--choc2:#55645B;--orange:#24523F;--green:#3E7A55;--card:#FBFCF9;--line:rgba(22,35,29,.12);--onstat:#CBD3C2;--tabbg:rgba(243,244,239,.92)}
+[data-theme=noite],[data-theme=meianoite]{color-scheme:dark;--cream:#141112;--beige:#2B2527;--sand:#4A4144;--caramel:#C9A66B;--choc:#F1EAE0;--choc2:#A99E9A;--orange:#C9A66B;--onacc:#171213;--green:#6E9475;--red:#E07A6B;--card:#1D1819;--line:rgba(241,234,224,.14);--onstat:#BFB3AD;--okbg:#1F2B22;--okline:#34493a;--badbg:#3A2321;--restbg:#222A3A;--inp:#231E20;--tabbg:rgba(20,17,18,.92)}
+[data-theme=meianoite]{--orange:#B8475E;--onacc:#fff;--caramel:#C9A66B}
+[data-theme=preto],[data-theme=pretovinho],[data-theme=pretomarfim],[data-theme=pretobranco]{color-scheme:dark;--cream:#000;--beige:#1A1A1A;--sand:#383838;--caramel:#C9A66B;--choc:#F4F2EE;--choc2:#9C9A96;--orange:#C9A66B;--onacc:#0A0A0A;--green:#6E9475;--red:#E07A6B;--card:#0F0F0F;--line:rgba(255,255,255,.14);--onstat:#B8B6B2;--okbg:#14201A;--okline:#27382d;--badbg:#2A1614;--restbg:#161B27;--inp:#141414;--tabbg:rgba(0,0,0,.92)}
+[data-theme=pretovinho]{--orange:#B8475E;--onacc:#fff}
+[data-theme=pretomarfim]{--orange:#EFE8D8;--caramel:#B9B09B;--onacc:#0A0A0A}
+[data-theme=pretobranco]{--orange:#FFFFFF;--caramel:#B5B5B5;--onacc:#0A0A0A}
+[data-theme=preto] .stat:not(.l),[data-theme=pretovinho] .stat:not(.l),[data-theme=pretomarfim] .stat:not(.l),[data-theme=pretobranco] .stat:not(.l),[data-theme=preto] .dk,[data-theme=pretovinho] .dk,[data-theme=pretomarfim] .dk,[data-theme=pretobranco] .dk{background:#1A1A1A;color:#F4F2EE}
+[data-theme=noite] .stat:not(.l),[data-theme=meianoite] .stat:not(.l),[data-theme=noite] .dk,[data-theme=meianoite] .dk{background:#2B2527;color:#F1EAE0}
+.dk{background:var(--choc);color:var(--cream)}.dk h3{color:inherit}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--choc);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.4}
+body{padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 92px)}
+#app{max-width:480px;margin:0 auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;margin:0;letter-spacing:-.01em}
+h1{font-size:32px;line-height:1.05}h2{font-size:25px;margin:22px 0 10px}h3{font-size:23px;line-height:1.1}
+p{margin:6px 0}
+.brand{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;letter-spacing:.01em;padding:13px 18px;font-weight:700;background:var(--choc);color:var(--cream)}
+button.sec{background:var(--beige);color:var(--choc)}button.ghost{background:none;color:var(--choc2);padding:8px 10px;font-weight:500;text-decoration:underline}
+button.big{width:100%;font-size:17px;padding:16px}button:disabled{opacity:.45}
+button.or{background:var(--orange);color:var(--onacc)}
+input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--sand);background:var(--inp);border-radius:12px;padding:12px;color:var(--choc)}
+textarea{min-height:130px;resize:vertical}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sub{color:var(--choc2);font-size:14px}
+.chip{display:inline-block;white-space:nowrap;background:var(--beige);border-radius:99px;padding:4px 11px;font-size:13px;font-weight:700}
+.chip.or{background:var(--orange);color:var(--onacc)}
+.stats{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:14px 0}
+.stat{background:var(--choc);color:var(--cream);border-radius:18px;padding:14px}
+.stat.l{background:var(--card);color:var(--choc);border:1px solid var(--line)}
+.stat b{font-family:'Cormorant Garamond',serif;font-size:38px;display:block;line-height:1}
+.bar{height:10px;border-radius:9px;background:var(--beige);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--caramel),var(--orange));border-radius:9px;transition:width .5s}
+.task{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0;cursor:pointer}
+.task .ico{width:44px;height:44px;border-radius:13px;background:var(--beige);display:grid;place-items:center;font-size:22px;flex:none}
+.task .tb{flex:1;min-width:0}.task .tb b{display:block}.task .tb span{font-size:13px;color:var(--choc2)}
+.task .side{text-align:right;font-size:12px;flex:none}.task .side em{display:block;font-style:normal;color:var(--choc2)}.task .side i{font-style:normal;font-weight:700;color:var(--orange);font-size:15px}
+.task .side u{display:block;color:var(--choc2);margin-top:3px}
+.task.done{background:var(--okbg);border-color:var(--okline);cursor:default}.task.done .ico{background:var(--green);color:#fff;font-weight:700}
+.task img.th{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:var(--tabbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(env(safe-area-inset-bottom) + 8px)}
+.tabs button{background:none;color:var(--choc2);flex:1;padding:6px 2px;font-size:11px;font-weight:700;border-radius:12px}
+.tabs button span{display:block;font-size:22px;line-height:1.1}.tabs button.on{color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.cell{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--beige);color:var(--choc2)}
+.cell.ok{background:var(--green);color:#fff}.cell.rest{background:#7B8FB5;color:#fff}.cell.miss{background:var(--badbg);color:var(--red)}.cell.td{box-shadow:inset 0 0 0 3px var(--orange);background:var(--card);color:var(--choc)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.bd{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;font-size:12px}.bd span{font-size:28px;display:block}.bd.lock{opacity:.35;filter:grayscale(1)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.duel{display:grid;grid-template-columns:90px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.duel .bar{margin:0}
+#sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(59,34,24,.5);align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+.sh{background:var(--cream);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);max-height:90vh;overflow:auto}
+.sh .x{float:right;background:var(--beige);color:var(--choc);padding:6px 12px;border-radius:99px;font-size:14px}
+.msg{margin-top:10px;font-size:14px}.msg.bad{color:var(--red)}.msg.good{color:var(--green)}
+.flags span{display:inline-block;background:var(--badbg);color:var(--red);border-radius:9px;padding:3px 9px;margin:3px 4px 0 0;font-size:13px}
+.flags span.g{background:var(--okbg);color:var(--green)}
+.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.holdbtn{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.holdbtn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.4);transform:scaleX(0);transform-origin:left}
+.holdbtn.holding::after{transform:scaleX(1);transition:transform 1.5s linear}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);transform:translateX(-50%);background:var(--choc);color:var(--cream);padding:11px 18px;border-radius:99px;z-index:90;font-size:14px;max-width:90%;text-align:center}
+.idea{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.idea .tx{flex:1}.idea small{color:var(--choc2)}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.lock{background:var(--beige);color:var(--choc2)}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--sand);border-top-color:var(--orange);border-radius:50%;animation:rot .8s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes rot{to{transform:rotate(360deg)}}
+.tm{font-family:'Cormorant Garamond',serif;font-size:68px;text-align:center;margin:10px 0}
+label.btn{display:block;text-align:center;background:var(--orange);color:var(--onacc);border-radius:14px;padding:16px;font-weight:700;font-size:17px;cursor:pointer}
+.mini{font-size:13px;color:var(--choc2)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet"></div>
+<input type="file" id="fi" accept="image/*" hidden>
+<input type="file" id="fic" accept="image/*" capture="environment" hidden>
+<input type="file" id="fics" accept="image/*" capture="user" hidden>
+<input type="file" id="fi2" accept="image/*,video/*" hidden>
+<canvas id="cf" hidden></canvas>
+<script>
+"use strict";
+/* ---------- utilidades ---------- */
+const $app=document.getElementById('app'),$sheet=document.getElementById('sheet');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const monday=s=>{const d=parse(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
+const dnum=s=>{const a=s.split('-').map(Number);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/864e5)};
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const clone=x=>JSON.parse(JSON.stringify(x));
+const safeThumb=s=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s||'')?s:'';
+const assetUrl=id=>id?(String(id).startsWith('local-')?'local:'+id:'/_blob/'+encodeURIComponent(id)):'';
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const DIAS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+
+/* ---------- conteúdo ---------- */
+const PIL_DIA=['Planejamento','Autoridade','Desejo','Prova','Conexão','Escassez','Realidade'];
+const PIL={
+Planejamento:{ico:'🗓️',m:[
+{t:'Planeje a semana',m:'Abra o calendário e escolha o pilar de cada dia. Escreva três ideias de Story e uma de feed. Quem planeja no domingo não corre na quarta. Palavra de hoje: semana',k:'semana'},
+{t:'Revise a semana',m:'Olhe o que funcionou: qual post gerou mais resposta no WhatsApp? Anote o motivo e repita o formato. Palavra de hoje: resposta',k:'resposta'},
+{t:'Banco de ideias',m:'Escreva dez ideias sem filtro. Depois marque as três que você postaria primeiro. Palavra de hoje: dez',k:'dez'}]},
+Autoridade:{ico:'🎓',m:[
+{t:'Mostre o critério',m:'Escolha uma decisão sua que o cliente não vê e conte o motivo: a marca do chocolate, o ponto da calda, a regra de encomenda. Três telas: o que você faz, por que faz, o que muda para quem come. Palavra de hoje: critério',k:'critério'},
+{t:'Ensine um detalhe',m:'Ensine algo do seu ofício que parece óbvio para você e é novidade para quem compra. Um Story com o passo, um com o erro comum, um com o resultado. Palavra de hoje: ponto',k:'ponto'},
+{t:'Responda uma pergunta real',m:'Pegue a pergunta mais repetida no WhatsApp esta semana e responda em vídeo curto, de frente para a câmera, sem roteiro decorado. Palavra de hoje: pergunta',k:'pergunta'}]},
+Desejo:{ico:'🔥',m:[
+{t:'Produto sem preço',m:'Faça um close do produto sem preço e sem explicação. Textura, brilho, corte. Legenda curta que desperte vontade, sem pedir nada. Palavra de hoje: textura',k:'textura'},
+{t:'Dê uma pista',m:'Mostre uma pista do próximo lançamento: um ingrediente, uma cor, uma data sem horário. Deixe a curiosidade trabalhar. Palavra de hoje: pista',k:'pista'},
+{t:'A mesa pronta',m:'Fotografe o produto numa cena de consumo: mesa posta, café, encontro. Quem vê precisa se enxergar ali. Palavra de hoje: cena',k:'cena'}]},
+Prova:{ico:'✅',m:[
+{t:'Quem já escolheu',m:'Poste uma mensagem de cliente, com permissão. Destaque a frase que mais diz sobre você. Palavra de hoje: cliente',k:'cliente'},
+{t:'Bastidor de entrega',m:'Mostre uma entrega saindo ou chegando. Embalagem fechada, horário combinado, cuidado no detalhe. Palavra de hoje: entrega',k:'entrega'},
+{t:'Pedido que se repete',m:'Conte quantas vezes um cliente voltou e o que ele sempre pede. Sem nome, se ele preferir. Palavra de hoje: volta',k:'volta'}]},
+Conexão:{ico:'🤝',m:[
+{t:'Mostre sua rotina',m:'Mostre um momento real do seu dia fora da cozinha: café, caderno, planilha, rua. A empreendedora também aparece. Palavra de hoje: rotina',k:'rotina'},
+{t:'Caixa de perguntas',m:'Abra uma caixa de perguntas e responda as três primeiras no mesmo dia. Varie a forma de perguntar. Palavra de hoje: caixa',k:'caixa'},
+{t:'Agradeça um cliente',m:'Mande uma mensagem de agradecimento para um cliente antigo e poste o print, com permissão. Palavra de hoje: gratidão',k:'gratidão'}]},
+Escassez:{ico:'⏳',m:[
+{t:'Vagas contadas',m:'Informe quantas unidades restam e até quando o pedido vale. Número real, prazo real. Palavra de hoje: prazo',k:'prazo'},
+{t:'Agenda quase cheia',m:'Avise que a agenda de encomendas fecha em breve e mostre a agenda de verdade. Palavra de hoje: agenda',k:'agenda'},
+{t:'Última produção',m:'Mostre a última produção da semana e o que ainda está disponível. Palavra de hoje: sobra',k:'sobra'}]},
+Realidade:{ico:'🎥',m:[
+{t:'O dia como ele é',m:'Registre a produção real, sem filtro: bancada, panela, pia. Legenda simples, sem enfeite. Palavra de hoje: bancada',k:'bancada'},
+{t:'Erro e ajuste',m:'Conte algo que deu errado esta semana e como você resolveu. Palavra de hoje: ajuste',k:'ajuste'},
+{t:'Antes e depois',m:'Mostre a bancada antes e depois da produção. Palavra de hoje: antes',k:'antes'}]}
+};
+const DEF_TASKS=[
+{id:'acordar',fase:'Manhã',min:10,ico:'☀️',nome:'Levantar e beber água',desc:'Sem Instagram, TikTok ou Shein até terminar de se arrumar.',proof:'check',obrig:true,xp:5},
+{id:'skin',fase:'Manhã',min:10,ico:'🧴',nome:'Skincare',desc:'Rosto limpo e hidratado. Segure o botão para confirmar.',proof:'check',obrig:true,xp:5},
+{id:'arrumar',fase:'Manhã',min:40,ico:'💄',nome:'Me arrumar para gravar',desc:'Maquiagem, cabelo e roupa. Foto no espelho ou selfie, pronta para gravar. Sem isso não tem desculpa.',proof:'photo',obrig:true,xp:15},
+{id:'cafe',fase:'Manhã',min:15,ico:'☕',nome:'Café sem rede social',desc:'15 minutos para tomar o café. Celular longe de Instagram, TikTok e Shein.',proof:'timer',dur:15,obrig:true,xp:5},
+{id:'foco',fase:'Produzir',min:30,ico:'⏱️',nome:'Bloco de foco de 30 minutos',desc:'Ligue o cronômetro e faça a missão e a legenda dentro deste bloco.',proof:'timer',obrig:true,xp:10},
+{id:'missao',fase:'Produzir',min:5,ico:'🔑',nome:'Abrir a missão do dia',desc:'Leia a missão e digite a palavra-chave que está nela.',proof:'key',obrig:true,xp:10},
+{id:'pauta',fase:'Produzir',min:20,ico:'✍️',nome:'Escrever a legenda ou o roteiro',desc:'Só libera se passar nas suas regras de copy.',proof:'caption',obrig:true,xp:15},
+{id:'cenario',fase:'Produzir',min:15,ico:'🪟',nome:'Montar o cenário e a luz',desc:'Mesa limpa, luz da janela, celular apoiado. Foto do cenário pronto.',proof:'photo',obrig:true,xp:10},
+{id:'bastidor',fase:'Produzir',min:45,ico:'📸',nome:'Gravar o conteúdo',desc:'Foto do bastidor, do material ou da gravação.',proof:'photo',obrig:true,xp:10},
+{id:'broll',fase:'Produzir',min:15,ico:'🎞️',nome:'Sessão de B-roll (3 cenas)',desc:'Grave 3 cenas da lista de hoje. Mistura vida pessoal e trabalho.',proof:'broll',obrig:true,xp:15},
+{id:'post',fase:'Publicar',min:10,ico:'🚀',nome:'Publicar no feed ou nos Reels',desc:'Print do post no ar. O Claude confere.',proof:'photo',verify:true,obrig:true,xp:20},
+{id:'stories',fase:'Publicar',min:10,ico:'💬',nome:'Publicar os Stories do dia',desc:'Print dos Stories no ar. O Claude confere.',proof:'photo',verify:true,obrig:true,xp:15},
+{id:'interacao',fase:'Publicar',min:10,ico:'🤝',nome:'Responder 5 pessoas',desc:'Comentários, direct ou WhatsApp. Segure o botão para confirmar. ',proof:'check',obrig:true,xp:5}];
+const BR=[
+{id:'v1',c:'Vida',t:'Café sendo servido na xícara',d:'Close na xícara, luz da janela, 5 segundos.'},
+{id:'v2',c:'Vida',t:'Mãos abrindo a janela ou a cortina de manhã',d:'Plano médio, a luz entra e ilumina a mão.'},
+{id:'v3',c:'Vida',t:'Pés caminhando na calçada',d:'Câmera na altura do joelho, passo normal, sem pressa.'},
+{id:'v4',c:'Vida',t:'Bolsa, chaves e celular sobre a mesa',d:'Plano fixo de cima. A mão entra e pega tudo.'},
+{id:'v5',c:'Vida',t:'Você de costas olhando pela janela',d:'Plano aberto, sem rosto. Fique parada por 5 segundos.'},
+{id:'v6',c:'Vida',t:'Mão virando a página de um caderno ou livro',d:'Close no papel, com luz lateral.'},
+{id:'v7',c:'Vida',t:'Comida de casa sendo preparada',d:'Só mãos: cortar, mexer a panela, provar.'},
+{id:'v8',c:'Vida',t:'Fone de ouvido sendo colocado',d:'Close no gesto. Fica ótimo para abrir um Reels.'},
+{id:'v9',c:'Vida',t:'Planta sendo regada ou luz da tarde na sala',d:'Plano fixo, deixe a luz fazer o trabalho.'},
+{id:'v10',c:'Vida',t:'Mão escolhendo uma roupa no cabide',d:'A mão passa pelos cabides e para em uma peça.'},
+{id:'c1',c:'Computador',t:'Mãos digitando no notebook',d:'Close nas teclas, depois um plano mais aberto da mesa.'},
+{id:'c2',c:'Computador',t:'Planilha de vendas com o cursor descendo',d:'Cubra nomes e telefones de clientes antes de gravar.'},
+{id:'c3',c:'Computador',t:'Notebook, café e caderno na mesa',d:'Plano aberto de cima. A mão entra e escreve.'},
+{id:'c4',c:'Computador',t:'Tela do Notion ou do calendário com a semana',d:'Grave a tela com o celular parado. Sem dados privados.'},
+{id:'c5',c:'Computador',t:'Mão rolando a lista de pedidos no celular',d:'Desfoque ou cubra os nomes. Foque no polegar.'},
+{id:'c6',c:'Computador',t:'Cronômetro de foco rodando ao lado do notebook',d:'Plano médio, o tempo passa no canto da imagem.'},
+{id:'c7',c:'Computador',t:'Mãos montando um post ou editando um vídeo',d:'Grave por cima do ombro, mostrando a tela de longe.'},
+{id:'c8',c:'Computador',t:'Etiqueta de pedido sendo impressa',d:'Close na saída do papel, depois na mão que pega.'},
+{id:'t1',c:'Trabalho',t:'Caixa de pedido sendo fechada e etiquetada',d:'Só mãos, plano fixo de cima.'},
+{id:'t2',c:'Trabalho',t:'Sacola de entrega sendo colocada no carro',d:'Plano médio, a porta fecha no final.'},
+{id:'t3',c:'Trabalho',t:'Bancada limpa antes de começar',d:'Plano fixo e aberto. Vale como abertura de produção.'},
+{id:'t4',c:'Trabalho',t:'Utensílios sendo lavados no fim do dia',d:'Close na água e nas mãos.'},
+{id:'t5',c:'Trabalho',t:'Ingrediente na balança',d:'Close no número e na mão que ajusta.'},
+{id:'t6',c:'Trabalho',t:'Mão entregando a sacola ao cliente',d:'Sem mostrar o rosto de ninguém, só a troca.'},
+{id:'r1',c:'Rua',t:'Rua passando pela janela do carro',d:'Celular encostado no vidro, na horizontal ou vertical, parado.'},
+{id:'r2',c:'Rua',t:'Mão escolhendo um ingrediente no mercado',d:'Close na prateleira, depois na cesta.'},
+{id:'r3',c:'Rua',t:'Pôr do sol da sua janela',d:'Plano fixo de 8 segundos, sem zoom.'}];
+const BRM=Object.fromEntries(BR.map(x=>[x.id,x]));
+const BR_CORES={Vida:'🌿',Computador:'💻',Trabalho:'🧁',Rua:'🚶'};
+const LEVELS=[{n:'Rascunho',xp:0},{n:'Pauta',xp:100},{n:'Rotina',xp:300},{n:'Constância',xp:600},{n:'Autoridade',xp:1000},{n:'Marca forte',xp:1600},{n:'Referência',xp:2400},{n:'Lenda da Brigaderia',xp:3500}];
+const BADGES=[
+{ico:'🌱',n:'Primeiro dia fechado',f:s=>s.closed>=1},{ico:'🔥',n:'3 dias seguidos',f:s=>s.best>=3},{ico:'⚡',n:'7 dias seguidos',f:s=>s.best>=7},
+{ico:'💪',n:'14 dias seguidos',f:s=>s.best>=14},{ico:'👑',n:'21 dias seguidos',f:s=>s.best>=21},{ico:'🏆',n:'30 dias seguidos',f:s=>s.best>=30},
+{ico:'📸',n:'10 fotos de prova',f:s=>s.photos>=10},{ico:'⏱️',n:'5 blocos de foco',f:s=>s.focus>=5},{ico:'💡',n:'10 ideias no banco',f:s=>s.ideas>=10},
+{ico:'🗓️',n:'Semana perfeita',f:s=>s.perfect>=1},{ico:'✅',n:'Conferida pelo Claude 5x',f:s=>s.verified>=5},{ico:'🚀',n:'25 dias fechados',f:s=>s.closed>=25}];
+
+/* ---------- regras de copy ---------- */
+const OK_DIM=new Set('minha minhas tinha tinham vinha vinham rainha rainhas linha linhas farinha cozinha cozinhas galinha vizinho vizinha vizinhos caminho caminhos carinho carinhos sozinho sozinha sozinhos padrinho madrinha marinha campainha sobrinho sobrinha adivinha espinha sardinha rosinha mesquinho daninha'.split(' '));
+const OK_GER=new Set('lindo bando mando quando comando brando blindo findo'.split(' '));
+function copyCheck(t){
+  const f=[];
+  if(/[—–]/.test(t))f.push('Traço longo (—). Troque por ponto ou vírgula.');
+  if(/\bprazer\b/i.test(t))f.push('Palavra "prazer" não entra.');
+  if(/feito com amor/i.test(t))f.push('"Feito com amor" é linguagem de coach.');
+  const w=t.match(/[A-Za-zÀ-ÿ]+/g)||[];
+  const dim=[...new Set(w.filter(x=>/(inho|inha|inhos|inhas)$/i.test(x)&&!OK_DIM.has(norm(x))).map(x=>x.toLowerCase()))];
+  const ger=[...new Set(w.filter(x=>x.length>=4&&/(ando|endo|indo)$/i.test(x)&&!OK_GER.has(norm(x))).map(x=>x.toLowerCase()))];
+  dim.forEach(x=>f.push('Diminutivo: '+x));
+  ger.forEach(x=>f.push('Gerúndio: '+x));
+  return f;
+}
+
+/* ---------- estado ---------- */
+const S={tab:'hoje',cfg:null,days:{},ready:false,slow:false,mode:'carregando',modal:null,busy:null,photoFail:null,draft:{cap:'',doc:'',idea:''},timer:null,dirty:false,gotCfg:false,gotDays:false,brain:null,brainBusy:false,missionBusy:false,showMission:false};
+let DB=null,ASSETS=null,SAMPLE=null;
+const pend={},chains={};
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem('nb-desafio')||'null')}catch(e){return null}};
+const IDB={db:null,open(){return new Promise(res=>{try{const r=indexedDB.open('nb-mp',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('blobs')};r.onsuccess=()=>{IDB.db=r.result;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false)}catch(e){res(false)}})},
+  get(s,k){return new Promise(res=>{if(!IDB.db)return res(null);try{const q=IDB.db.transaction(s).objectStore(s).get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})},
+  put(s,k,v){return new Promise(res=>{if(!IDB.db)return res(false);try{const t=IDB.db.transaction(s,'readwrite');t.objectStore(s).put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false);t.onabort=()=>res(false)}catch(e){res(false)}})}};
+const lsSet=()=>{const snap=JSON.parse(JSON.stringify({cfg:S.cfg,days:S.days}));if(IDB.db)IDB.put('kv','state',snap).then(ok=>{if(!ok)try{localStorage.setItem('nb-desafio',JSON.stringify(snap))}catch(e){}});else try{localStorage.setItem('nb-desafio',JSON.stringify(snap))}catch(e){}};
+async function saveAsset(blob){
+  if(ASSETS){try{const r=await ASSETS.upload(blob);return r.id}catch(e){toast('Não consegui enviar o arquivo.');return null}}
+  if(IDB.db){const id='local-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const ok=await IDB.put('blobs',id,blob);if(!ok)toast('Sem espaço para guardar o arquivo inteiro. Ficou só a miniatura.');return ok?id:null}
+  return null;
+}
+function defCfg(){return{tasks:clone(DEF_TASKS),coringas:{},ideas:[],len:30,start:null,theme:'preto',v:3}}
+function normCfg(c){c=c||{};let tasks=Array.isArray(c.tasks)&&c.tasks.length?c.tasks:null;if(!tasks||c.v!==3){const custom=(tasks||[]).filter(t=>String(t.id).startsWith('t'));tasks=clone(DEF_TASKS);const at=tasks.findIndex(t=>t.id==='post');tasks.splice(at,0,...custom)}if(!c.cafe&&!tasks.some(t=>t.id==='cafe')){const ia=tasks.findIndex(t=>t.id==='acordar');tasks.splice(ia+1,0,clone(DEF_TASKS.find(t=>t.id==='cafe')))}if(!c.cafe2){const ic=tasks.findIndex(t=>t.id==='cafe'),ir=tasks.findIndex(t=>t.id==='arrumar');if(ic>=0&&ir>=0&&ic<ir){const [cf]=tasks.splice(ic,1);tasks.splice(tasks.findIndex(t=>t.id==='arrumar')+1,0,cf)}}if(!c.obr2){tasks.forEach(t=>{if(['foco','broll','interacao'].includes(t.id)){t.obrig=true;t.desc=String(t.desc).replace(/ ?Pode pular\./,'')}})}return{obr2:1,cafe:1,cafe2:1,tasks:tasks,coringas:c.coringas||{},ideas:Array.isArray(c.ideas)?c.ideas:[],len:c.len||30,start:c.start||null,explore:!!c.explore,mirror:c.mirror!==false,md:(c.md&&c.md.done)?c.md:{done:{},ent:{}},theme:({noite:'preto',meianoite:'pretovinho'}[c.theme]||c.theme||'preto'),v:3}}
+function persist(path,data){
+  if(!DB){lsSet();return Promise.resolve()}
+  pend[path]=(pend[path]||0)+1;
+  const run=()=>DB.doc(path).set(data).catch(e=>{toast('Não consegui salvar agora ('+((e&&e.code)||'erro')+').')}).then(()=>{pend[path]--});
+  chains[path]=(chains[path]||Promise.resolve()).then(run);
+  return chains[path];
+}
+const saveCfg=()=>{if(!S.cfg.start)S.cfg.start=Object.keys(S.days).sort()[0]||today();return persist('config/main',clone(S.cfg))};
+const saveDay=d=>{if(!S.cfg.start||!S.cfgSaved){S.cfgSaved=true;saveCfg()}return persist('days/'+d.date,clone(d))};
+const getDay=(k,create)=>{if(!S.days[k]&&create)S.days[k]={date:k,tasks:{}};return S.days[k]};
+const start=()=>S.cfg.start||Object.keys(S.days).sort()[0]||today();
+const task=id=>S.cfg.tasks.find(t=>t.id===id);
+
+/* ---------- cálculos ---------- */
+const isDone=k=>{const d=S.days[k];return !!(d&&(d.closed||d.coringa))};
+function dayXP(d){return Object.values(d.tasks||{}).reduce((a,r)=>a+(r.xp||0),0)+(d.closeBonus||0)}
+function stats(){
+  const keys=Object.keys(S.days).filter(isDone).sort();
+  let best=0,run=0,prev=null;
+  keys.forEach(k=>{run=(prev&&addDays(prev,1)===k)?run+1:1;best=Math.max(best,run);prev=k});
+  let cur=0,d=today();if(!isDone(d))d=addDays(d,-1);while(isDone(d)){cur++;d=addDays(d,-1)}
+  const all=Object.values(S.days);
+  const weeks={};keys.forEach(k=>{const m=monday(k);weeks[m]=(weeks[m]||0)+1});
+  const recs=all.flatMap(d=>Object.values(d.tasks||{}));
+  return{closed:all.filter(d=>d.closed).length,best,cur,xp:all.reduce((a,d)=>a+dayXP(d),0),
+    photos:recs.filter(r=>r.proof&&(r.proof.thumb||r.proof.assetId)).length,verified:recs.filter(r=>r.proof&&r.proof.verified).length,
+    focus:recs.filter(r=>r.proof&&r.proof.timer).length,ideas:(S.cfg.ideas||[]).length,perfect:Object.values(weeks).filter(n=>n>=7).length};
+}
+function level(xp){let i=0;LEVELS.forEach((l,j)=>{if(xp>=l.xp)i=j});const a=LEVELS[i],b=LEVELS[i+1];return{i,n:a.n,next:b?b.n:null,pct:b?Math.round((xp-a.xp)/(b.xp-a.xp)*100):100,falta:b?b.xp-xp:0}}
+const badgeIds=()=>{const s=stats();return BADGES.filter(b=>b.f(s)).map(b=>b.n)};
+function missionFor(k){
+  const d=S.days[k];if(d&&d.mission)return d.mission;
+  const p=PIL_DIA[parse(k).getDay()],bank=PIL[p].m,m=bank[dnum(k)%bank.length];
+  return{t:m.t,m:m.m,k:m.k,p:p};
+}
+function tasksDone(k){const d=S.days[k];return d?Object.values(d.tasks||{}).filter(r=>!r.skipped).length:0}
+function isCurrent(id){const d=S.days[today()]||{tasks:{}};const c=S.cfg.tasks.findIndex(x=>!d.tasks[x.id]);return c>=0&&S.cfg.tasks[c].id===id}
+
+/* ---------- ações de conclusão ---------- */
+function setTaskDone(tid,proof){
+  const t=task(tid),d=getDay(today(),true);
+  let xp=t.xp+(proof&&proof.verified?5:0)-(proof&&proof.contested?5:0);
+  d.tasks[tid]={at:Date.now(),xp:Math.max(0,xp),proof:proof||{}};
+  saveDay(d);
+}
+function closeDay(){
+  const d=getDay(today(),true);
+  if(d.closed||S.cfg.tasks.some(t=>t.obrig&&!d.tasks[t.id]))return;
+  const before=badgeIds();
+  d.closed=true;d.closedAt=Date.now();
+  const s0=stats();d.closeBonus=20+Math.min(s0.cur*2,20);
+  const gained=dayXP(d);saveDay(d);
+  const s=stats(),after=badgeIds();
+  S.modal={type:'close',xp:gained,bonus:d.closeBonus,streak:s.cur,lv:level(s.xp),news:after.filter(x=>!before.includes(x))};
+  confetti();renderSheet();render();
+}
+function useCoringa(){
+  const td=today(),wk=monday(td),d=getDay(td,true);
+  if(d.closed||S.cfg.coringas[wk])return;
+  d.coringa=true;S.cfg.coringas[wk]=td;saveCfg();saveDay(d);toast('Coringa usado. A sequência continua.');render();
+}
+
+/* ---------- IA (sample) ---------- */
+const jsonOf=t=>{const m=String(t||'').match(/[\[{][\s\S]*[\]}]/);if(!m)return null;try{return JSON.parse(m[0])}catch(e){return null}};
+async function ask(prompt,images){
+  if(!SAMPLE)throw new Error('sem-ia');
+  const o={modelTier:'quick',cache:false};if(images)o.images=images;
+  const r=await SAMPLE(prompt,o);return r.text;
+}
+const REGRAS='Regras de escrita: português do Brasil, linguagem de amiga, frases curtas, sem diminutivos, sem a palavra "prazer", sem travessão, sem gerúndio, sem "feito com amor".';
+async function genMission(){
+  const k=today(),d=getDay(k,true);if(d.tasks.missao||S.missionBusy)return;
+  S.missionBusy=true;render();
+  try{
+    const p=PIL_DIA[parse(k).getDay()];
+    const t=await ask('Você é estrategista de conteúdo da Nossa Brigaderia, confeitaria artesanal com salgados, vendas por WhatsApp e entrega, no Brasil. Pilar de hoje: '+p+'.'+mdCtx()+' Crie uma missão de conteúdo para Instagram que a dona da marca executa hoje. '+REGRAS+' Responda SOMENTE com JSON: {"titulo":"até 6 palavras","missao":"3 a 5 frases com passos práticos, terminando com Palavra de hoje: X","palavra":"X"} onde X é uma única palavra minúscula ligada ao tema.');
+    const j=jsonOf(t);if(!j||!j.missao||!j.palavra)throw new Error('formato');
+    let m=String(j.missao);if(!norm(m).includes(norm(j.palavra)))m+=' Palavra de hoje: '+j.palavra;
+    d.mission={t:String(j.titulo||'Missão do dia').slice(0,60),m:m,k:String(j.palavra),p:p,ai:true};saveDay(d);toast('Missão nova pronta.');
+  }catch(e){toast('Não consegui criar agora. Use a missão padrão.')}
+  S.missionBusy=false;render();
+}
+async function brainstorm(){
+  if(S.brainBusy)return;S.brainBusy=true;S.brain=null;render();
+  try{
+    const p=PIL_DIA[parse(today()).getDay()];
+    const t=await ask('Você é estrategista de conteúdo da Nossa Brigaderia, confeitaria artesanal e salgados, vendas por WhatsApp, público de mulheres de 28 a 45 anos criteriosas. Pilar de hoje: '+p+'.'+mdCtx()+' Dê 5 ideias de conteúdo para Instagram. '+REGRAS+' Responda SOMENTE com JSON: [{"formato":"Story|Reels|Feed|Carrossel","titulo":"curto","gancho":"primeira frase pronta"}]');
+    const j=jsonOf(t);if(!Array.isArray(j))throw new Error('formato');
+    S.brain=j.slice(0,5).map(x=>({f:String(x.formato||'Feed'),t:String(x.titulo||''),g:String(x.gancho||'')}));
+  }catch(e){toast('Não consegui gerar agora.')}
+  S.brainBusy=false;render();
+}
+async function verifyPhoto(blob,t){
+  if(!SAMPLE)return null;
+  try{const lim=SAMPLE.limits?await SAMPLE.limits():null;if(lim&&lim.images===false)return null}catch(e){}
+  const what=t.id==='stories'?'Stories':'post ou Reels';
+  const txt=await ask('Esta imagem deve ser um print ou foto de tela de um '+what+' já publicado no Instagram, com a interface do app visível (barra de curtidas, nome do perfil, botões, barra de progresso de Stories ou legenda). Avalie com honestidade se parece mesmo conteúdo publicado e não apenas uma foto solta de doce ou de bancada. Responda SOMENTE com JSON: {"ok":true ou false,"motivo":"uma frase curta em português"}',[blob]);
+  return jsonOf(txt);
+}
+
+/* ---------- foto ---------- */
+function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i);URL.revokeObjectURL(u)};i.onerror=()=>{rej(new Error('img'));URL.revokeObjectURL(u)};i.src=u})}
+async function shrink(file,mirror){
+  const img=await loadImg(file);
+  const draw=max=>{const sc=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));const x=c.getContext('2d');if(mirror){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(img,0,0,c.width,c.height);return c};
+  const big=draw(1280),small=draw(320);
+  const blob=await new Promise(r=>big.toBlob(r,'image/jpeg',.82));
+  return{blob,thumb:small.toDataURL('image/jpeg',.6)};
+}
+async function onPhoto(file){
+  const t=task(S.modal&&S.modal.tid);if(!t||!file)return;
+  S.busy='Preparar a foto';S.photoFail=null;renderSheet();
+  let p;try{p=await shrink(file,t.id==='arrumar'&&S.cfg.mirror!==false)}catch(e){S.busy=null;renderSheet();toast('Não consegui abrir essa foto. Tente outra.');return}
+  let verified=false;
+  if(t.verify&&SAMPLE){
+    S.busy='O Claude confere a foto';renderSheet();
+    try{const v=await verifyPhoto(p.blob,t);
+      if(v&&v.ok===false){S.busy=null;S.photoFail={motivo:String(v.motivo||'Não parece um conteúdo publicado.'),p};renderSheet();return}
+      verified=!!(v&&v.ok);
+    }catch(e){/* sem IA: aceita */}
+  }
+  await finishPhoto(p,verified,false);
+}
+async function finishPhoto(p,verified,contested){
+  const t=task(S.modal.tid);let assetId=null;
+  assetId=await saveAsset(p.blob);
+  setTaskDone(t.id,{thumb:p.thumb,assetId:assetId,verified:verified,contested:contested});
+  S.busy=null;S.photoFail=null;closeModal();toast(verified?'Conferido pelo Claude. +5 XP extra.':'Prova registrada.');render();
+}
+
+/* ---------- cronômetro ---------- */
+function loadTimer(){try{const t=JSON.parse(localStorage.getItem('nb-timer')||'null');if(t&&t.date===today())S.timer=t}catch(e){}}
+function setTimer(t){S.timer=t;try{t?localStorage.setItem('nb-timer',JSON.stringify(t)):localStorage.removeItem('nb-timer')}catch(e){}}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(s/60))+':'+pad(s%60)};
+let AC=null,WL=null;
+function unlockAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+async function keepAwake(on){try{if(on){if(navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}else if(WL){const w=WL;WL=null;await w.release()}}catch(e){}}
+function alarm(){
+  try{unlockAudio();if(AC){let t=AC.currentTime+.05;for(let r=0;r<4;r++){for(let b=0;b<3;b++){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.45,t+.02);g.gain.linearRampToValueAtTime(0,t+.25);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.3);t+=.35}t+=.6}}}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+}
+document.addEventListener('click',unlockAudio,{once:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.timer)keepAwake(true)});
+setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
+function tick(){
+  if(!S.timer||!S.cfg)return;
+  const left=S.timer.end-Date.now();
+  if(left<=0){const tid=S.timer.tid;setTimer(null);alarm();keepAwake(false);if(task(tid)&&!(S.days[today()]&&S.days[today()].tasks[tid])){const dr=task(tid).dur;setTaskDone(tid,dr?{wait:dr}:{timer:30});toast(dr?'Café completo: '+dr+' minutos.':'Bloco de 30 minutos completo.');if(S.modal&&S.modal.type==='task')closeModal();render()}else render();return}
+  document.querySelectorAll('.tmtxt').forEach(e=>e.textContent=fmt(left));
+}
+
+/* ---------- confete ---------- */
+function confetti(){
+  const c=document.getElementById('cf'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;
+  const cs=getComputedStyle(document.body),g=v=>cs.getPropertyValue(v).trim();const cols=[g('--orange'),g('--caramel'),g('--green'),g('--choc'),'#E8D9B5'];
+  const ps=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,s:5+Math.random()*7,c:cols[Math.floor(Math.random()*cols.length)],r:Math.random()*6}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore()});if(++f<150)requestAnimationFrame(loop);else{x.clearRect(0,0,c.width,c.height);c.hidden=true}})();
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+/* ---------- telas ---------- */
+function render(){
+  document.documentElement.dataset.theme=(S.cfg&&S.cfg.theme)||'preto';
+  const a=document.activeElement;
+  if(a&&a!==document.body&&$app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){S.dirty=true;return}
+  S.dirty=false;
+  const y=scrollY;
+  if(!S.cfg||!S.ready){$app.innerHTML='<div class="card" style="margin-top:40px"><h3>Carregando seus dias</h3><p class="sub"><span class="spin"></span>Um instante.</p></div>';return}
+  const body=S.tab==='hoje'?viewHoje():S.tab==='jornada'?viewJornada():S.tab==='ideias'?viewIdeias():S.tab==='broll'?viewBroll():S.tab==='md'?viewMd():viewAjustes();
+  const tabs=[['hoje','☀️','Hoje'],['jornada','🏆','Desafio'],['broll','🎞️','B-roll'],['ideias','💡','Ideias'],['ajustes','⚙️','Ajustes']];
+  $app.innerHTML=(S.slow?'<div class="card sub">Sem resposta do servidor ainda. O que você vê pode estar desatualizado.</div>':'')+body+
+    '<nav class="tabs">'+tabs.map(t=>'<button data-a="tab" data-id="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>').join('')+'</nav>';
+  scrollTo(0,y);
+}
+const MD21=[];
+const mdDone=()=>(S.cfg.md&&S.cfg.md.done)||{};
+function mdNext(){const dn=mdDone();let n=0;while(dn[n+1])n++;return n+1}
+function mdRead(n){
+  const x=MD21[n-1];if(!x)return '';
+  let h='<button class="x" data-a="closemodal">Fechar</button><div class="card"><span class="chip or">'+esc(x.f)+(x.n<22?' · Dia '+x.n:'')+'</span><h3 style="margin-top:8px">'+esc(x.t)+'</h3><p>'+esc(x.i)+'</p></div>';
+  h+=x.e.map((t,i)=>'<div class="task done" style="padding:12px;cursor:default"><div class="ico" style="width:32px;height:32px;font-size:16px;border-radius:50%">'+(i+1)+'</div><div class="tb"><b style="font-weight:500;font-size:15px">'+esc(t)+'</b></div></div>').join('');
+  if(x.l)h+='<div class="card"><span class="chip">Legenda pronta</span><p>'+esc(x.l)+'</p></div>';
+  return h;
+}
+function viewMd(){
+  const nx=mdNext(),done=Math.min(nx-1,21),x=MD21[nx-1],ent=((S.cfg.md&&S.cfg.md.ent)||{})[nx]||{};
+  let h='<div class="brand">Desafio Marca Pessoal</div><h1>Conteúdo</h1><p class="sub">Desafio de 21 dias. Um passo por vez, na ordem.</p>';
+  h+='<div class="card dk"><div class="top"><span class="chip or">'+done+' de 21</span><span style="font-size:13px">'+(done>=21?'Trilha completa':'Faltam '+(21-done))+'</span></div><div class="bar"><i style="width:'+Math.round(done/21*100)+'%"></i></div></div>';
+  if(x){
+    const all=x.e.every((_,i)=>ent[i]);
+    h+='<div class="card" style="border:2px solid var(--orange)"><span class="chip or">'+esc(x.f)+(x.n<22?' · Dia '+x.n:'')+'</span><h3 style="margin-top:8px">'+esc(x.t)+'</h3><p>'+esc(x.i)+'</p></div>';
+    h+=x.e.map((t,i)=>'<div class="task'+(ent[i]?' done':'')+'" data-a="mdent" data-i="'+i+'" style="padding:12px"><div class="ico" style="width:32px;height:32px;font-size:16px;border-radius:50%">'+(ent[i]?'✓':(i+1))+'</div><div class="tb"><b style="font-weight:500;font-size:15px">'+esc(t)+'</b></div></div>').join('');
+    if(x.l)h+='<div class="card"><span class="chip">Legenda pronta</span><p>'+esc(x.l)+'</p></div>';
+    if(x.d)h+='<p class="mini">'+esc(x.d)+'</p>';
+    h+='<button class="big or" data-a="mdfinish"'+(all?'':' disabled')+'>'+(all?'Concluir o dia '+(x.n<22?x.n:'bônus'):'Marque cada entrega feita')+'</button>';
+  }else h+='<div class="card" style="background:var(--okbg);text-align:center"><h3>Trilha concluída ✓</h3></div>';
+  h+='<h2>Trilha dos 21 dias</h2><div class="card">'+MD21.filter(y=>y.n<=21).map(y=>{
+    const ok=y.n<nx,cur=y.n===nx;
+    return '<div class="task'+(ok?' done':'')+'" '+((ok||cur||S.cfg.explore)?'data-a="mdview" data-i="'+y.n+'"':'')+' style="padding:10px 12px;margin:6px 0;'+((ok||cur||S.cfg.explore)?'':'opacity:.5;cursor:default')+'"><div class="ico" style="width:32px;height:32px;font-size:15px;border-radius:50%">'+(ok?'✓':((cur||S.cfg.explore)?y.n:'🔒'))+'</div><div class="tb"><b style="font-size:14px;font-weight:500">'+((ok||cur||S.cfg.explore)?'Dia '+y.n+' · '+esc(y.t):'Dia '+y.n)+'</b><span>'+esc(y.f)+(cur?' · agora':'')+'</span></div></div>';
+  }).join('')+'</div>';
+  return h;
+}
+function mdCtx(){const x=MD21[mdNext()-1];return x?' A tarefa de hoje no desafio de 21 dias é "'+x.t+'" ('+x.i+') e a ideia precisa ajudar a executá-la.':''}
+async function mdIdeas(){
+  const n=mdNext(),x=MD21[n-1];if(!x||S.mdBusy)return;S.mdBusy=true;render();if(S.modal)renderSheet();
+  try{
+    const t=await ask('Você é estrategista de conteúdo da Nossa Brigaderia, confeitaria artesanal com salgados, vendas por WhatsApp e entrega, no Brasil. A tarefa de hoje no desafio é "'+x.t+'": '+x.i+' Entregas: '+x.e.join('; ')+'. '+REGRAS+' Dê 4 ideias práticas de como executar essa tarefa com a Nossa Brigaderia. Responda SOMENTE com JSON: [{"titulo":"curto","como":"1 a 2 frases"}]');
+    const j=jsonOf(t);if(!Array.isArray(j))throw new Error('formato');
+    (S.mdIdeasBy=S.mdIdeasBy||{})[n]=j.slice(0,4).map(y=>({t:String(y.titulo||''),c:String(y.como||'')}));
+  }catch(e){toast('Não consegui gerar agora.')}
+  S.mdBusy=false;render();if(S.modal)renderSheet();
+}
+function mdLink(){
+  const n=mdNext(),x=MD21[n-1];if(!x)return '';
+  return '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="chip or">Tarefa do dia'+(x.n<22?' · Dia '+x.n:' · Bônus')+'</span><p style="margin:8px 0 4px"><b>'+esc(x.t)+'</b></p><p class="sub" style="margin:0 0 8px">'+esc(x.i)+' São '+x.e.length+' entregas.</p><button class="sec" data-a="mdgo">Ver as entregas na aba Conteúdo</button>'+(SAMPLE?'<p></p><button class="ghost" data-a="mdideas"'+(S.mdBusy?' disabled':'')+'>'+(S.mdBusy?'O Claude pensa…':'💡 Ideias para esta tarefa')+'</button>'+((S.mdIdeasBy&&S.mdIdeasBy[n])||[]).map(y=>'<div class="idea"><div class="tx"><b>'+esc(y.t)+'</b><br><small>'+esc(y.c)+'</small></div></div>').join(''):'')+'</div>';
+}
+function viewHoje(){
+  const td=today(),d=S.days[td]||{tasks:{}},st=stats(),lv=level(st.xp),m=missionFor(td),p=PIL_DIA[parse(td).getDay()];
+  const obr=S.cfg.tasks.filter(t=>t.obrig),done=obr.filter(t=>d.tasks[t.id]).length,faltam=obr.length-done;
+  const n=dnum(td)-dnum(start())+1,hr=new Date().getHours(),sd=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+  const dt=parse(td);
+  let h='<div class="brand">Desafio Marca Pessoal</div><div class="top"><div><div class="sub">'+DIAS[dt.getDay()]+', '+dt.getDate()+' '+MESES[dt.getMonth()]+'</div><h1>'+sd+', Estefania</h1></div><span class="chip or">'+PIL[p].ico+' '+esc(p)+'</span></div>';
+  h+='<div class="stats"><div class="stat"><b>🔥 '+st.cur+'</b><span class="sub" style="color:var(--onstat)">dias seguidos</span></div><div class="stat l"><b style="font-size:20px">Nível '+(lv.i+1)+'</b><span class="sub">'+esc(lv.n)+(lv.next?' · faltam '+lv.falta+' XP':' · máximo')+'</span><div class="bar"><i style="width:'+lv.pct+'%"></i></div></div></div>';
+  {const len=S.cfg.len,s0=start();let dots='';
+   for(let i=Math.max(0,n-7);i<Math.min(len,Math.max(n,7));i++){const k=addDays(s0,i);let c='cell';let t=i+1;if(isDone(k)){c+=' ok';t='✓'}else if(k===td)c+=' td';else if(k<td)c+=' miss';dots+='<div class="'+c+'" style="width:36px;flex:none">'+t+'</div>'}
+   h+='<div class="card dk" data-a="tab" data-id="jornada" style="cursor:pointer"><div class="top"><div><span class="chip or">🏆 Seu desafio</span><h3 style="margin-top:8px">Dia '+Math.min(Math.max(n,1),len)+' de '+len+'</h3></div><span style="font-size:13px;text-decoration:underline">Ver tudo</span></div><div style="display:flex;gap:6px;margin-top:10px;overflow:hidden">'+dots+'</div></div>';}
+  const T=S.cfg.tasks,rec=id=>d.tasks[id],cur=T.findIndex(t=>!rec(t.id)),mi=T.findIndex(t=>t.id==='missao');
+  /* missão: só aparece quando chega a vez dela */
+  const lida=!!d.tasks.missao&&!d.tasks.missao.skipped;
+  if(mi>=0&&(cur===-1||cur>=mi)){
+    h+='<div class="card"><span class="chip">Missão do dia'+(m.ai?' · criada pelo Claude':'')+'</span><h3 style="margin-top:8px">'+esc(m.t)+'</h3>';
+    h+=lida?'<p>'+esc(m.m)+'</p>':'<p class="sub">O texto completo e a palavra-chave estão dentro da etapa "Abrir a missão do dia".</p>';
+    if(!lida&&SAMPLE&&cur===mi)h+='<button class="ghost" data-a="genmission"'+(S.missionBusy?' disabled':'')+'>'+(S.missionBusy?'Criar missão nova…':'Quero outra missão (Claude cria)')+'</button>';
+    h+=mdLink()+'</div>';
+  }
+  /* sequência */
+  const nDone=T.filter(t=>rec(t.id)).length;
+  {const pc=nDone/Math.max(1,T.length),R=34,C=2*Math.PI*R;
+   h+='<div class="card" style="display:flex;align-items:center;gap:16px;margin-top:14px"><svg width="84" height="84" viewBox="0 0 84 84" style="flex:none"><circle cx="42" cy="42" r="'+R+'" fill="none" style="stroke:var(--beige)" stroke-width="8"/><circle cx="42" cy="42" r="'+R+'" fill="none" style="stroke:var(--orange)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(C*pc).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 42 42)"/><text x="42" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">'+Math.round(pc*100)+'%</text></svg><div><h2 style="margin:0">Seu dia</h2><p class="sub" style="margin:4px 0 0">'+nDone+' de '+T.length+' etapas</p></div></div>';}
+  const dones=T.filter(t=>rec(t.id));
+  if(dones.length){
+    h+='<p style="margin:8px 0 0"><button class="ghost" data-a="toggledone">'+(S.showDone?'Esconder':'Ver')+' etapas concluídas ('+dones.length+')</button></p>';
+    if(S.showDone)h+=dones.map(t=>{const r=rec(t.id);return '<div class="task done" style="padding:8px 12px;margin:6px 0;cursor:default"><div class="ico" style="width:32px;height:32px;font-size:16px;border-radius:10px">'+(r.skipped?'–':'✓')+'</div><div class="tb"><b style="font-size:14px">'+esc(t.nome)+'</b>'+(r.skipped?'<span>pulada</span>':'')+'</div><div class="side"><i>+'+r.xp+'</i>'+(!d.closed?'<u data-a="undo" data-id="'+esc(t.id)+'">desfazer</u>':'')+'</div></div>'}).join('');
+  }
+  if(cur>=0){
+    const t=T[cur],run=S.timer&&S.timer.tid===t.id;
+    h+='<div class="card" style="border:2px solid var(--orange);margin-top:12px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip or">'+esc(t.fase||'Etapa')+'</span><span class="chip">⏱ '+(t.min||10)+' min</span><span class="chip">'+(t.obrig?'Obrigatória':'Bônus')+' · +'+t.xp+' XP</span></div>'+
+      '<div style="display:flex;gap:14px;align-items:center;margin:14px 0"><div style="width:56px;height:56px;border-radius:16px;background:var(--beige);display:grid;place-items:center;font-size:28px;flex:none">'+esc(t.ico)+'</div><div><h3>'+esc(t.nome)+'</h3><p class="sub">'+esc(t.desc)+'</p>'+(run?'<p><b>Em andamento: <span class="tmtxt">'+fmt(S.timer.end-Date.now())+'</span></b></p>':'')+'</div></div>'+
+      '<button class="big or" data-a="open" data-id="'+esc(t.id)+'">'+(run?'Continuar':'Começar')+'</button>'+((t.obrig&&!S.cfg.explore)?'':'<p style="text-align:center;margin:6px 0 0"><button class="ghost" data-a="skip" data-id="'+esc(t.id)+'">Pular esta etapa</button></p>')+'</div>';
+    const nx=T[cur+1];
+    if(nx)h+='<p class="sub" style="text-align:center">Depois: '+esc(nx.ico)+' '+esc(nx.nome)+(T.length-cur-2>0?' · mais '+(T.length-cur-2)+' etapas':'')+'</p>';
+  }
+  /* fechar o dia */
+  if(d.closed)h+='<div class="card" style="background:var(--okbg);text-align:center"><h3>Dia fechado ✓</h3><p class="sub">+'+dayXP(d)+' XP hoje. Amanhã tem missão nova.</p><button class="sec" data-a="reopen">Reabrir o dia para desfazer etapas</button></div>';
+  else if(d.coringa)h+='<div class="card" style="background:var(--restbg);text-align:center"><h3>Dia de descanso ☾</h3><p class="sub">Coringa usado. Sua sequência está protegida.</p><button class="sec" data-a="undocoringa">Foi sem querer? Desfazer descanso</button></div>';
+  else{
+    h+='<button class="big or" data-a="closeday"'+(faltam?' disabled':'')+' style="margin-top:14px">'+(faltam?'🔒 Faltam '+faltam+' obrigatória'+(faltam>1?'s':''):'Fechar o dia 🎉')+'</button>';
+    const wk=monday(td);
+    h+=S.cfg.coringas[wk]?'<p class="mini" style="text-align:center">Coringa da semana já usado.</p>':'<p style="text-align:center">'+(S.coringaAsk?'<span class="sub">O coringa pula o dia de hoje sem perder a sequência. Só tem 1 por semana.</span><br><button class="sec" data-a="coringa">Sim, hoje é meu dia de descanso</button> <button class="ghost" data-a="nocoringa">Cancelar</button>':'<button class="ghost" data-a="coringa">Usar meu coringa da semana (1 por semana)</button>')+'</p>';
+  }
+  return h;
+}
+function viewJornada(){
+  const td=today(),st=stats(),lv=level(st.xp),s0=start(),len=S.cfg.len;
+  let h='<h1>Desafio</h1><p class="sub">Seu desafio de '+len+' dias contra você mesma.</p>';
+  h+='<div class="stats"><div class="stat"><b>⭐ '+st.xp+'</b><span class="sub" style="color:var(--onstat)">XP total</span></div><div class="stat l"><b style="font-size:20px">Nível '+(lv.i+1)+'</b><span class="sub">'+esc(lv.n)+(lv.next?' · faltam '+lv.falta+' XP':' · máximo')+'</span><div class="bar"><i style="width:'+lv.pct+'%"></i></div></div></div>';
+  h+='<div class="card"><div class="grid">';
+  for(let i=0;i<len;i++){
+    const k=addDays(s0,i);let c='cell',txt=i+1;
+    if(isDone(k)){c+=S.days[k].coringa&&!S.days[k].closed?' rest':' ok';txt=S.days[k].coringa&&!S.days[k].closed?'☾':'✓'}
+    else if(k===td)c+=' td';else if(k<td)c+=' miss';
+    h+='<div class="'+c+'">'+txt+'</div>';
+  }
+  h+='</div>'+(dnum(td)-dnum(s0)>=len?'<p class="sub">Ciclo concluído. Em Ajustes você começa um novo.</p>':'')+'</div>';
+  /* duelo */
+  const mk=monday(td),pk=addDays(mk,-7),span=dnum(td)-dnum(mk);
+  let a=0,b=0;for(let i=0;i<=span;i++){a+=tasksDone(addDays(mk,i));b+=tasksDone(addDays(pk,i))}
+  const mx=Math.max(a,b,1);
+  h+='<h2>Duelo: você contra você</h2><div class="card"><div class="duel"><span>Esta semana</span><div class="bar"><i style="width:'+Math.round(a/mx*100)+'%"></i></div><b>'+a+'</b></div><div class="duel"><span>Semana passada</span><div class="bar"><i style="width:'+Math.round(b/mx*100)+'%;background:var(--sand)"></i></div><b>'+b+'</b></div><p class="sub">'+(a>b?'Você está na frente. Segure.':a===b?'Empate. Falta uma tarefa para vencer.':'Faltam '+(b-a+1)+' tarefas para virar.')+'</p></div>';
+  h+='<div class="stats"><div class="stat l"><b>'+st.best+'</b><span class="sub">melhor sequência</span></div><div class="stat l"><b>'+st.closed+'</b><span class="sub">dias fechados</span></div></div>';
+  /* badges */
+  h+='<h2>Conquistas</h2><div class="badges">'+BADGES.map(x=>'<div class="bd'+(x.f(st)?'':' lock')+'"><span>'+x.ico+'</span>'+esc(x.n)+'</div>').join('')+'</div>';
+  /* galeria */
+  const pics=[];Object.keys(S.days).sort().reverse().forEach(k=>Object.values(S.days[k].tasks||{}).forEach(r=>{if(r.proof&&(r.proof.thumb||r.proof.assetId))pics.push(r.proof)}));
+  h+='<h2>Galeria de provas</h2>'+(pics.length?'<div class="gal">'+pics.slice(0,60).map(p=>{const th=safeThumb(p.thumb),full=p.assetId?assetUrl(p.assetId):th;return '<img alt="Prova" loading="lazy" src="'+(th||full)+'" data-a="view" data-src="'+esc(full)+'">'}).join('')+'</div>':'<p class="sub">As fotos de prova aparecem aqui.</p>');
+  return h;
+}
+function viewIdeias(){
+  let h='<h1>Ideias</h1><p class="sub">Banco de ideias e o corretor das suas regras de copy.</p>';
+  h+='<h2>Corretor de copy</h2><div class="card"><textarea id="doc" placeholder="Cole uma legenda ou roteiro aqui">'+esc(S.draft.doc)+'</textarea><div id="docres" class="flags msg">'+docRes(S.draft.doc)+'</div><p class="mini">Confere diminutivos, gerúndio, travessão, "prazer" e "feito com amor". A checagem é aproximada.</p></div>';
+  h+='<div class="top"><h2 style="margin:22px 0 10px">Banco de ideias</h2><span class="chip">'+S.cfg.ideas.length+'</span></div>';
+  h+='<div class="row"><input id="newidea" placeholder="Anote uma ideia agora" value="'+esc(S.draft.idea)+'"><button data-a="addidea" style="flex:none">Salvar</button></div>';
+  if(SAMPLE)h+='<button class="sec big" style="margin-top:10px" data-a="brain"'+(S.brainBusy?' disabled':'')+'>'+(S.brainBusy?'<span class="spin"></span>O Claude pensa':'💡 Chuva de ideias do pilar de hoje')+'</button>';
+  if(S.brain)h+=S.brain.map((x,i)=>'<div class="idea"><div class="tx"><span class="chip">'+esc(x.f)+'</span><br><b>'+esc(x.t)+'</b><br><small>'+esc(x.g)+'</small></div><button class="sec" data-a="addbrain" data-id="'+i+'">Guardar</button></div>').join('');
+  h+=S.cfg.ideas.slice().reverse().map((x,i)=>'<div class="idea"><div class="tx">'+esc(x.t)+(x.f?'<br><small>'+esc(x.f)+'</small>':'')+'</div><button class="ghost" data-a="delidea" data-id="'+(S.cfg.ideas.length-1-i)+'">apagar</button></div>').join('');
+  return h;
+}
+function viewAjustes(){
+  let h='<h1>Ajustes</h1>';
+  h+='<h2>Aparência</h2><div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+[['preto','Preto e champanhe'],['pretomarfim','Preto e marfim'],['pretobranco','Preto e branco'],['pretovinho','Preto e vinho'],['vinho','Fundo marfim e vinho'],['dourado','Fundo marfim e dourado'],['floresta','Verde floresta']].map(x=>'<button class="'+((S.cfg.theme||'preto')===x[0]?'':'sec')+'" data-a="theme" data-id="'+x[0]+'" style="padding:12px 6px;font-size:13px">'+x[1]+'</button>').join('')+'</div></div>';
+  h+='<h2>Modo explorar</h2><div class="card"><div class="top"><div><b>Pular qualquer etapa</b><p class="sub" style="margin:4px 0 0">Para você ver o app inteiro sem fazer nada de verdade. Libera "pular" em todas as etapas e deixa abrir todos os dias do Conteúdo. Desligue depois.</p></div><button class="'+(S.cfg.explore?'':'sec')+'" data-a="togexplore" style="flex:none">'+(S.cfg.explore?'Ligado':'Desligado')+'</button></div></div>';
+  h+='<h2>Selfie</h2><div class="card"><div class="top"><div><b>Espelhar a selfie</b><p class="sub" style="margin:4px 0 0">A foto de "Me arrumar" fica como no preview da câmera. Se você ligou "Espelhar câmera frontal" no iPhone, desligue aqui.</p></div><button class="'+(S.cfg.mirror!==false?'':'sec')+'" data-a="togmirror" style="flex:none">'+(S.cfg.mirror!==false?'Ligado':'Desligado')+'</button></div></div>';
+  h+='<h2>Suas tarefas</h2><p class="sub">As etapas aparecem nesta ordem, uma de cada vez. Use as setas para mudar a ordem. Obrigatórias travam o fechamento do dia. Bônus podem ser puladas.</p>';
+  h+=S.cfg.tasks.map((t,ix)=>'<div class="idea"><div class="tx"><b>'+(ix+1)+'. '+esc(t.ico)+' '+esc(t.nome)+'</b><br><small>Prova: '+({key:'palavra-chave',caption:'legenda aprovada',photo:t.verify?'foto conferida':'foto',timer:'cronômetro',check:'segurar para confirmar',broll:'3 cenas na aba B-roll'}[t.proof]||t.proof)+' · +'+t.xp+' XP</small></div><div><button class="sec" data-a="toggleobr" data-id="'+esc(t.id)+'" style="padding:8px 12px">'+(t.obrig?'Obrigatória':'Bônus')+'</button><br><button class="ghost" data-a="edittask" data-id="'+esc(t.id)+'">editar</button><button class="ghost" data-a="moveup" data-id="'+esc(t.id)+'">↑</button><button class="ghost" data-a="movedown" data-id="'+esc(t.id)+'">↓</button><button class="ghost" data-a="deltask" data-id="'+esc(t.id)+'">remover</button></div></div>').join('');
+  h+='<div class="card"><h3>Nova tarefa</h3><p></p><input id="nt-nome" placeholder="Nome da tarefa"><p></p><select id="nt-proof"><option value="photo">Prova: foto</option><option value="key">Prova: palavra-chave</option><option value="check">Prova: segurar para confirmar</option><option value="timer">Prova: cronômetro de 30 min</option></select><p></p><input id="nt-kw" placeholder="Palavra-chave (só se a prova for palavra-chave)"><p></p><button data-a="addtask" class="big">Adicionar</button></div>';
+  h+='<h2>Desafio</h2><div class="card"><p>Duração do ciclo</p><select id="len"><option value="30"'+(S.cfg.len===30?' selected':'')+'>30 dias</option><option value="60"'+(S.cfg.len===60?' selected':'')+'>60 dias</option><option value="90"'+(S.cfg.len===90?' selected':'')+'>90 dias</option></select><p></p><button class="sec big" data-a="newcycle">Começar novo ciclo hoje</button><p class="mini">Seu histórico e seu XP ficam guardados.</p></div>';
+  if(!DB)h+='<h2>Backup</h2><div class="card"><p class="sub">Seus dados ficam só neste iPhone. Salve uma cópia de vez em quando. O backup guarda etapas, XP, legendas e miniaturas das fotos, mas não os vídeos nem as fotos em tamanho inteiro.</p><button class="sec big" data-a="export">Salvar backup</button><p></p><label class="btn" for="imp" style="background:var(--beige);color:var(--choc)">Restaurar backup</label><input type="file" id="imp" accept="application/json,.json" hidden></div>';
+  h+='<h2>No iPhone</h2><div class="card"><p>'+(DB?'Abra este link no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início". Entre com a sua conta do Claude quando pedir.':'Instalado como app. Para instalar em outro aparelho, abra o endereço no Safari, toque em Compartilhar e escolha "Adicionar à Tela de Início".')+'</p><p class="mini">Armazenamento: '+(DB?'salvo na nuvem':'só neste aparelho')+' · Claude conferindo fotos: '+(SAMPLE?'ativo':'indisponível')+' · Fotos na nuvem: '+(ASSETS?'ativo':'só miniaturas')+'</p></div>';
+  return h;
+}
+function docRes(t){
+  if(!t||!t.trim())return '';
+  const f=copyCheck(t);
+  return f.length?f.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span class="g">Passou nas regras ✓</span>';
+}
+
+/* ---------- B-roll ---------- */
+const pickRand=a=>a[Math.floor(Math.random()*a.length)];
+function drawScenes(){
+  const d=getDay(today(),true),pool=c=>BR.filter(x=>x.c===c).map(x=>x.id);
+  const ids=[];const take=(c,n)=>{const p=pool(c).filter(i=>!ids.includes(i));for(let k=0;k<n&&p.length;k++){const i=p.splice(Math.floor(Math.random()*p.length),1)[0];ids.push(i)}};
+  take('Vida',2);take('Computador',1);take('Trabalho',1);take(pickRand(['Computador','Rua','Vida']),1);
+  d.broll={scenes:ids,got:(d.broll&&d.broll.got)||{}};saveDay(d);render();
+}
+function swapScene(id){
+  const d=getDay(today(),true),b=d.broll;if(!b)return;const c=BRM[id].c;
+  const opts=BR.filter(x=>x.c===c&&!b.scenes.includes(x.id)).map(x=>x.id);
+  if(!opts.length){toast('Não há outra cena dessa categoria.');return}
+  b.scenes[b.scenes.indexOf(id)]=pickRand(opts);saveDay(d);render();
+}
+function videoThumb(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const done=(f,x)=>{URL.revokeObjectURL(u);f(x)};const to=setTimeout(()=>done(rej,new Error('t')),5000);v.onloadeddata=()=>{v.currentTime=Math.min(0.3,(v.duration||1)/2)};v.onseeked=()=>{clearTimeout(to);const sc=Math.min(1,320/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(v.videoWidth*sc));c.height=Math.max(1,Math.round(v.videoHeight*sc));c.getContext('2d').drawImage(v,0,0,c.width,c.height);done(res,c.toDataURL('image/jpeg',.6))};v.onerror=()=>{clearTimeout(to);done(rej,new Error('v'))};v.src=u})}
+async function onBroll(file){
+  const sid=S.bt;if(!file||!sid||!BRM[sid])return;
+  const d=getDay(today(),true),isV=/^video\//.test(file.type);
+  toast('Salvar o arquivo…');
+  let thumb='',blob=file;
+  try{if(isV)thumb=await videoThumb(file);else{const p=await shrink(file);blob=p.blob;thumb=p.thumb}}catch(e){}
+  let assetId=null;
+  assetId=await saveAsset(blob);
+  if(!assetId&&!thumb){return}
+  d.broll=d.broll||{scenes:[],got:{}};d.broll.got[sid]={thumb:thumb,assetId:assetId,video:isV};
+  saveDay(d);
+  const n=Object.keys(d.broll.got).length;
+  if(n>=3&&!d.tasks.broll&&task('broll'))setTaskDone('broll',{});
+  toast(n>=3?'Cena salva. Sessão de B-roll completa!':'Cena salva ('+n+' de 3).');render();
+}
+function viewBroll(){
+  const td=today(),d=S.days[td]||{},br=d.broll||{scenes:[],got:{}},n=Object.keys(br.got||{}).length;
+  let h='<h1>B-roll</h1><p class="sub">Cenas de apoio para Reels e Stories, misturando vida pessoal, computador e trabalho. Sem rosto é permitido.</p>';
+  h+='<div class="card"><b>Como gravar</b><p>🎬 Regra dos 3 planos: um aberto, um médio e um de detalhe. Com isso você monta qualquer Reels.</p><p>📱 Vertical, de 5 a 8 segundos, celular parado ou com movimento lento.</p><p>☀️ Luz de janela, sem flash. Mãos, costas e objetos já contam uma história.</p><p>🔒 Cubra nomes, telefones e endereços de clientes antes de filmar a tela.</p></div>';
+  if(!br.scenes||!br.scenes.length)h+='<button class="big or" data-a="bsort">🎲 Sortear as 5 cenas de hoje</button>';
+  else{
+    h+='<div class="top"><h2 style="margin:12px 0">Cenas de hoje</h2><span class="chip'+(n>=3?' or':'')+'">'+n+' de '+br.scenes.length+(n>=3?' · tarefa liberada':'')+'</span></div>';
+    h+=br.scenes.map(id=>{
+      const s=BRM[id];if(!s)return '';const g=(br.got||{})[id],th=g&&safeThumb(g.thumb);
+      return '<div class="idea">'+(g?(th?'<img class="th" alt="" style="width:56px;height:56px;border-radius:10px;object-fit:cover" src="'+th+'">':'<div class="cell ok" style="width:56px;height:56px;flex:none">🎞️</div>'):'<div class="cell" style="width:56px;height:56px;flex:none">'+BR_CORES[s.c]+'</div>')+
+        '<div class="tx"><span class="chip">'+esc(s.c)+'</span><br><b>'+esc(s.t)+'</b><br><small>'+esc(s.d)+'</small></div>'+
+        '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><label class="btn" for="fi2" data-a="bpick" data-id="'+esc(id)+'" style="padding:9px 12px;font-size:14px">'+(g?'Refazer':'Gravar')+'</label>'+(g?'':'<button class="ghost" data-a="bswap" data-id="'+esc(id)+'">trocar</button>')+'</div></div>';
+    }).join('');
+    h+='<button class="sec big" data-a="bsort" style="margin-top:6px">🎲 Sortear tudo de novo</button><p class="mini">Gravar abre a câmera ou a galeria do iPhone. Foto ou vídeo valem.</p>';
+  }
+  const items=[];Object.keys(S.days).sort().reverse().forEach(k=>{const g=(S.days[k].broll||{}).got||{};Object.keys(g).forEach(id=>items.push(Object.assign({k:k,id:id},g[id])))});
+  h+='<h2>Seu acervo de B-roll</h2>'+(items.length?'<div class="gal">'+items.slice(0,90).map(it=>{
+    const th=safeThumb(it.thumb),full=it.assetId?assetUrl(it.assetId):th;
+    return th?'<img alt="B-roll" loading="lazy" src="'+th+'" data-a="view" data-src="'+esc(full)+'" data-video="'+(it.video&&it.assetId?1:0)+'">':'<div class="cell" style="aspect-ratio:1;border-radius:12px" data-a="view" data-src="'+esc(full)+'" data-video="'+(it.video?1:0)+'">🎞️</div>';
+  }).join('')+'</div>':'<p class="sub">Seus B-rolls ficam guardados aqui, prontos para montar um Reels.</p>');
+  return h;
+}
+
+/* ---------- gaveta (modais) ---------- */
+function closeModal(){S.modal=null;S.busy=null;S.photoFail=null;renderSheet()}
+function renderSheet(){
+  const m=S.modal;
+  if(!m){$sheet.className='';$sheet.innerHTML='';return}
+  $sheet.className='on';
+  let h='<div class="sh">';
+  if(m.type==='img'){
+    h+='<button class="x" data-a="closemodal">Fechar</button><p></p>'+(m.video?'<video controls playsinline autoplay style="width:100%;border-radius:14px" src="'+esc(m.src)+'"></video>':'<img alt="Prova" style="width:100%;border-radius:14px" src="'+esc(m.src)+'">');
+  }else if(m.type==='close'){
+    h+='<div style="text-align:center"><div style="font-size:54px">🎉</div><h3>Dia fechado!</h3><p><b>+'+m.xp+' XP</b> hoje (bônus de fechamento +'+m.bonus+')</p><p>🔥 '+m.streak+' dia'+(m.streak>1?'s':'')+' seguido'+(m.streak>1?'s':'')+' · nível '+esc(m.lv.n)+'</p>'+
+      (m.news.length?'<p class="chip or">Nova conquista: '+m.news.map(esc).join(', ')+'</p>':'')+'<p></p><button class="big" data-a="closemodal">Continuar</button></div>';
+  }else if(m.type==='edit'){
+    const t=task(m.tid);if(!t){S.modal=null;$sheet.className='';return}
+    h+='<button class="x" data-a="closemodal">Fechar</button><h3>Editar tarefa</h3><p class="sub">Prova: '+({key:'palavra-chave',caption:'legenda aprovada',photo:t.verify?'foto conferida':'foto',timer:'cronômetro',check:'segurar para confirmar',broll:'3 cenas na aba B-roll'}[t.proof]||t.proof)+'</p>';
+    h+='<p class="mini">Emoji</p><input id="et-ico" maxlength="4" value="'+esc(t.ico)+'"><p class="mini">Nome</p><input id="et-nome" value="'+esc(t.nome)+'"><p class="mini">Descrição</p><textarea id="et-desc">'+esc(t.desc)+'</textarea>';
+    h+='<p class="mini">Minutos estimados</p><input id="et-min" type="number" inputmode="numeric" min="1" max="240" value="'+esc(t.min||10)+'"><p class="mini">XP</p><input id="et-xp" type="number" inputmode="numeric" min="0" max="100" value="'+esc(t.xp)+'">';
+    if(t.proof==='timer')h+='<p class="mini">Duração do cronômetro (minutos)</p><input id="et-dur" type="number" inputmode="numeric" min="1" max="120" value="'+esc(t.dur||30)+'">';
+    if(t.proof==='key'&&t.id!=='missao')h+='<p class="mini">Palavra-chave</p><input id="et-kw" autocapitalize="none" value="'+esc(t.kw||'')+'">';
+    h+='<p></p><button class="big or" data-a="savetask">Salvar</button>';
+  }else if(m.type==='md'){
+    h+=mdRead(m.n);
+  }else{
+    const t=task(m.tid);if(!t){S.modal=null;$sheet.className='';return}
+    const d=getDay(today(),true);
+    h+='<button class="x" data-a="closemodal">Fechar</button><h3>'+esc(t.ico)+' '+esc(t.nome)+'</h3><p class="sub">'+esc(t.desc)+'</p><p></p>';
+    if(t.proof==='key'){
+      const mi=missionFor(today());
+      if(t.id==='missao'){h+=S.showMission?'<div class="card"><b>'+esc(mi.t)+'</b><p>'+esc(mi.m)+'</p></div><div class="card">'+mdLink()+'</div>':'<button class="sec big" data-a="showmission">Abrir a missão</button><p></p>'}
+      h+='<input id="kw" placeholder="Digite a palavra-chave" autocapitalize="none" autocomplete="off" autocorrect="off"><p></p><button class="big or" data-a="chkkey">Liberar</button><div id="msg" class="msg"></div>';
+    }else if(t.proof==='caption'){
+      const v=S.draft.cap||d.caption||'';
+      h+='<textarea id="cap" placeholder="Escreva a legenda ou o roteiro de hoje">'+esc(v)+'</textarea><div id="capres" class="flags msg"></div><p></p><button class="big or" id="capbtn" data-a="chkcap" disabled>Liberar</button>';
+    }else if(t.proof==='photo'){
+      if(S.busy)h+='<p><span class="spin"></span>'+esc(S.busy)+'…</p>';
+      else if(S.photoFail){
+        h+='<div class="card" style="background:var(--badbg)"><b>O Claude não aceitou esta prova</b><p>'+esc(S.photoFail.motivo)+'</p></div><label class="btn" for="'+(t.verify?'fi':(t.id==='arrumar'?'fics':'fic'))+'">Tirar outra foto</label><p></p><button class="sec big" data-a="contest">Contestar e aceitar (−5 XP)</button>';
+      }else h+='<label class="btn" for="'+(t.verify?'fi':(t.id==='arrumar'?'fics':'fic'))+'">'+(t.verify?'📷 Tirar foto ou escolher da galeria':'📷 Tirar a foto agora')+'</label>'+(t.verify?'<p class="mini">Use o print do conteúdo já publicado, com a tela do Instagram visível.</p>':'<p class="mini">Só vale foto tirada agora. A galeria não abre aqui.</p>');
+    }else if(t.proof==='timer'){
+      const run=S.timer&&S.timer.tid===t.id;
+      h+='<div class="tm tmtxt">'+(run?fmt(S.timer.end-Date.now()):((t.dur||30)+':00'))+'</div>'+(run?'<button class="sec big" data-a="canceltimer">Cancelar bloco</button><p class="mini">Pode fechar esta tela. O alarme toca no fim se o app estiver aberto. A tela fica acesa enquanto o cronômetro roda.</p>':'<button class="big or" data-a="starttimer">Começar '+(t.dur||30)+' minutos</button><p></p><button class="ghost" data-a="testalarm">🔔 Testar o som do alarme</button>');
+    }else if(t.proof==='check'){
+      h+='<button class="big or holdbtn" data-hold="1" data-id="'+esc(t.id)+'">Segure 2 segundos para confirmar</button>';
+    }
+    if(d.tasks[t.id])h+='<p class="msg good">Esta tarefa já foi concluída.</p>';
+  }
+  $sheet.innerHTML=h+'</div>';
+  if(S.modal&&S.modal.type==='task'){const c=document.getElementById('cap');if(c)capUpdate()}
+}
+function capUpdate(){
+  const c=document.getElementById('cap');if(!c)return;
+  S.draft.cap=c.value;const f=copyCheck(c.value),ok=c.value.trim().length>=30&&!f.length;
+  document.getElementById('capres').innerHTML=c.value.trim().length<30?'<span>Mínimo de 30 caracteres ('+c.value.trim().length+')</span>':(f.length?f.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span class="g">Passou nas regras ✓</span>');
+  document.getElementById('capbtn').disabled=!ok;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='tab'){S.tab=id;render();scrollTo(0,0)}
+  else if(a==='open'&&!isCurrent(id)){toast('Termine a etapa anterior primeiro.')}
+  else if(a==='skip'){const t=task(id);if(t&&(!t.obrig||S.cfg.explore)&&isCurrent(id)){const d=getDay(today(),true);d.tasks[id]={at:Date.now(),xp:0,skipped:true,proof:{}};saveDay(d);render()}}
+  else if(a==='toggledone'){S.showDone=!S.showDone;render()}
+  else if(a==='moveup'||a==='movedown'){const i=S.cfg.tasks.findIndex(t=>t.id===id),j=a==='moveup'?i-1:i+1;if(i>=0&&j>=0&&j<S.cfg.tasks.length){const x=S.cfg.tasks;[x[i],x[j]]=[x[j],x[i]];saveCfg();render()}}
+  else if(a==='open'&&task(id)&&task(id).proof==='broll'){S.tab='broll';render();scrollTo(0,0)}
+  else if(a==='bsort')drawScenes();
+  else if(a==='bswap')swapScene(id);
+  else if(a==='bpick'){S.bt=id}
+  else if(a==='open'){S.modal={type:'task',tid:id};S.busy=null;S.photoFail=null;S.showMission=false;renderSheet()}
+  else if(a==='closemodal')closeModal();
+  else if(a==='showmission'){S.showMission=true;renderSheet()}
+  else if(a==='mdent'){const n=mdNext(),m=S.cfg.md=S.cfg.md||{done:{},ent:{}};m.ent[n]=m.ent[n]||{};m.ent[n][b.dataset.i]=!m.ent[n][b.dataset.i];saveCfg();render()}
+  else if(a==='mdfinish'){const n=mdNext(),x=MD21[n-1],m=S.cfg.md=S.cfg.md||{done:{},ent:{}},en=m.ent[n]||{};if(!x||!x.e.every((_,i)=>en[i]))return;m.done[n]=Date.now();saveCfg();toast(n<22?'Dia '+n+' concluído.':'Bônus concluído.');render();scrollTo(0,0)}
+  else if(a==='mdideas')mdIdeas();
+  else if(a==='mdgo'){S.modal=null;S.tab='md';render();renderSheet();scrollTo(0,0)}
+  else if(a==='mdview'){S.modal={type:'md',n:+b.dataset.i};renderSheet()}
+  else if(a==='chkkey'){
+    const t=task(S.modal.tid),inp=document.getElementById('kw'),msg=document.getElementById('msg');
+    const want=t.id==='missao'?missionFor(today()).k:t.kw;
+    if(norm(inp.value)&&norm(inp.value)===norm(want)){setTaskDone(t.id,{kw:true});closeModal();toast('Palavra certa. Tarefa liberada.');render()}
+    else{msg.className='msg bad';msg.textContent=t.id==='missao'?'Palavra errada. Ela está escrita na missão.':'Palavra errada.';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}
+  }
+  else if(a==='chkcap'){
+    const v=document.getElementById('cap').value;if(copyCheck(v).length||v.trim().length<30)return;
+    const d=getDay(today(),true);d.caption=v;setTaskDone(S.modal.tid,{});S.draft.cap='';closeModal();toast('Legenda aprovada.');render();
+  }
+  else if(a==='contest'&&S.photoFail){finishPhoto(S.photoFail.p,false,true)}
+  else if(a==='starttimer'){unlockAudio();keepAwake(true);setTimer({tid:S.modal.tid,end:Date.now()+((task(S.modal.tid).dur)||30)*60*1000,date:today()});renderSheet();render()}
+  else if(a==='testalarm'){alarm()}
+  else if(a==='canceltimer'){keepAwake(false);setTimer(null);renderSheet();render()}
+  else if(a==='undo'){e.stopPropagation();const d=S.days[today()];if(d&&!d.closed&&d.tasks[id]){delete d.tasks[id];saveDay(d);render()}}
+  else if(a==='closeday')closeDay();
+  else if(a==='coringa'){if(!S.coringaAsk){S.coringaAsk=true;render()}else{S.coringaAsk=false;useCoringa()}}
+  else if(a==='theme'){S.cfg.theme=id;saveCfg();render()}
+  else if(a==='nocoringa'){S.coringaAsk=false;render()}
+  else if(a==='undocoringa'){const td=today(),d=S.days[td];if(d&&d.coringa){d.coringa=false;delete S.cfg.coringas[monday(td)];saveCfg();saveDay(d);toast('Descanso desfeito. Bom dia de trabalho!');render()}}
+  else if(a==='genmission')genMission();
+  else if(a==='brain')brainstorm();
+  else if(a==='addidea'){const i=document.getElementById('newidea'),v=i.value.trim();if(v){S.cfg.ideas.push({t:v,f:'',at:Date.now()});S.draft.idea='';saveCfg();i.blur();render()}}
+  else if(a==='addbrain'){const x=S.brain[+id];if(x){S.cfg.ideas.push({t:x.t+': '+x.g,f:x.f,at:Date.now()});S.brain.splice(+id,1);saveCfg();render();toast('Ideia guardada.')}}
+  else if(a==='delidea'){S.cfg.ideas.splice(+id,1);saveCfg();render()}
+  else if(a==='toggleobr'){const t=task(id);if(t){t.obrig=!t.obrig;saveCfg();render()}}
+  else if(a==='reopen'){const d=S.days[today()];if(d&&d.closed){d.closed=false;delete d.closedAt;d.closeBonus=0;saveDay(d);render()}}
+  else if(a==='togexplore'){S.cfg.explore=!S.cfg.explore;saveCfg();render()}
+  else if(a==='togmirror'){S.cfg.mirror=S.cfg.mirror===false;saveCfg();render()}
+  else if(a==='edittask'){S.modal={type:'edit',tid:id};renderSheet()}
+  else if(a==='savetask'){const t=task(S.modal.tid),v=x=>{const e=document.getElementById(x);return e?e.value.trim():''};if(!t)return;const nome=v('et-nome');if(!nome){toast('Dê um nome à tarefa.');return}
+    t.nome=nome;t.ico=v('et-ico')||t.ico;t.desc=v('et-desc')||t.desc;t.min=Math.max(1,Math.min(240,parseInt(v('et-min'))||t.min||10));t.xp=Math.max(0,Math.min(100,isNaN(parseInt(v('et-xp')))?t.xp:parseInt(v('et-xp'))));
+    if(t.proof==='timer'){t.dur=Math.max(1,Math.min(120,parseInt(v('et-dur'))||t.dur||30))}
+    if(t.proof==='key'&&t.id!=='missao'){const kw=v('et-kw');if(kw)t.kw=kw}
+    saveCfg();closeModal();render();toast('Tarefa salva.')}
+  else if(a==='deltask'){S.cfg.tasks=S.cfg.tasks.filter(t=>t.id!==id);saveCfg();render()}
+  else if(a==='addtask'){
+    const nome=document.getElementById('nt-nome').value.trim(),pr=document.getElementById('nt-proof').value,kw=document.getElementById('nt-kw').value.trim();
+    if(!nome){toast('Dê um nome para a tarefa.');return}
+    if(pr==='key'&&!kw){toast('Defina a palavra-chave.');return}
+    const t={id:'t'+Date.now().toString(36),ico:{photo:'📸',key:'🔑',check:'✔️',timer:'⏱️'}[pr],nome:nome,desc:{photo:'Foto de prova.',key:'Digite a palavra-chave.',check:'Segure o botão para confirmar.',timer:'Cronômetro de 30 minutos.'}[pr],proof:pr,obrig:false,xp:10};
+    if(pr==='key')t.kw=kw;
+    S.cfg.tasks.push(t);saveCfg();S.dirty=false;document.activeElement.blur();render();toast('Tarefa adicionada como bônus.');
+  }
+  else if(a==='newcycle'){S.cfg.start=today();saveCfg();render();toast('Novo ciclo começou hoje.')}
+  else if(a==='view'){const src=b.dataset.src,vid=b.dataset.video==='1';if(src.startsWith('local:')){IDB.get('blobs',src.slice(6)).then(bl=>{if(bl){S.modal={type:'img',src:URL.createObjectURL(bl),video:vid};renderSheet()}else toast('Arquivo não encontrado neste aparelho.')})}else{S.modal={type:'img',src:src,video:vid};renderSheet()}}
+  else if(a==='export'){exportBackup()}
+});
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({v:1,cfg:S.cfg,days:S.days})],{type:'application/json'});
+  const file=new File([blob],'backup-marca-pessoal-'+today()+'.json',{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(()=>{})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='imp'){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(!j||!j.cfg||typeof j.days!=='object')throw 0;S.cfg=normCfg(j.cfg);S.days=j.days;lsSet();render();toast('Backup restaurado.')}).catch(()=>toast('Esse arquivo não parece um backup válido.'));return}
+  if(e.target.id==='fic'||e.target.id==='fics'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f){if(f.lastModified>0&&Date.now()-f.lastModified>10*60*1000)toast('Essa foto não é de agora. Tire na hora.');else onPhoto(f)}return}
+  if(e.target.id==='fi'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f)onPhoto(f)}
+  else if(e.target.id==='fi2'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f)onBroll(f)}
+  else if(e.target.id==='len'){S.cfg.len=+e.target.value;saveCfg();render()}
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='cap')capUpdate();
+  else if(id==='doc'){S.draft.doc=e.target.value;document.getElementById('docres').innerHTML=docRes(e.target.value)}
+  else if(id==='newidea')S.draft.idea=e.target.value;
+});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(S.dirty)render()},150)});
+let holdT=null;
+document.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('[data-hold]');if(!h)return;h.classList.add('holding');
+  holdT=setTimeout(()=>{h.classList.remove('holding');const tid=h.dataset.id;setTaskDone(tid,{check:true});closeModal();toast('Confirmado.');render()},1500);
+});
+['pointerup','pointercancel','touchend'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(holdT);document.querySelectorAll('.holding').forEach(x=>x.classList.remove('holding'))}));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
+
+/* ---------- início ---------- */
+function ready(){S.ready=true;S.slow=false;render();tick()}
+function fail(){S.slow=true;S.ready=true;render()}
+(async function init(){
+  S.cfg=defCfg();loadTimer();render();
+  const to=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+  try{
+    if(window.claude&&claude.use){
+      [DB,ASSETS,SAMPLE]=await Promise.all([to(claude.use('db'),11000),to(claude.use('assets'),11000),to(claude.use('sample'),11000)].map(p=>p.catch(()=>null)));
+    }
+  }catch(e){}
+  if(!DB){
+    await IDB.open();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    const l=(await IDB.get('kv','state'))||lsGet();if(l){S.cfg=normCfg(l.cfg);S.days=l.days||{}}
+    S.mode='local';ready();return;
+  }
+  S.mode='nuvem';
+  const timer=setTimeout(fail,10000);
+  const check=()=>{if(S.gotCfg&&S.gotDays){clearTimeout(timer);ready()}else if(S.ready)render()};
+  const onErr=()=>{clearTimeout(timer);fail()};
+  DB.doc('config/main').onSnapshot(s=>{
+    if(!pend['config/main']){if(s.exists){S.cfg=normCfg(clone(s.data()));S.cfgSaved=true}}
+    S.gotCfg=true;check();
+  },onErr);
+  DB.collection('days').limit(500).onSnapshot(snap=>{
+    snap.docs.forEach(d=>{if(!pend['days/'+d.id])S.days[d.id]=clone(d.data())});
+    S.gotDays=true;check();
+  },onErr);
+})();
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
